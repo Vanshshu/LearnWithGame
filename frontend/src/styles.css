@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1d3329;
+  background: #f7f8f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.button-primary {
+  border: 1px solid #477a4e;
+  background: #477a4e;
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  border-color: #365f3c;
+  background: #365f3c;
+}
+
+.button-secondary {
+  border: 1px solid #d7dfd8;
+  background: white;
+  color: #294435;
+}
+
+.button-secondary:hover:not(:disabled) {
+  border-color: #9fb5a1;
+  background: #f7f8f2;
+}
+
+.button-primary:disabled,
+.button-secondary:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.field-control {
+  display: block;
+  min-height: 48px;
+  width: 100%;
+  border: 1px solid #cbd5d0;
+  border-radius: 0.85rem;
+  background: white;
+  padding: 0.65rem 0.85rem;
+  color: #1d3329;
+  outline: none;
+}
+
+.field-control:focus {
+  border-color: #477a4e;
+  box-shadow: 0 0 0 3px rgb(71 122 78 / 15%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

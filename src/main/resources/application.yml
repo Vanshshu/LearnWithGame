@@ -1,0 +1,65 @@
+
+spring:
+  application:
+    name: gamified-learning-platform
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/gamified_learning?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: Vansh@25
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: never
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:false}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:false}
+
+server:
+  port: 8081
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  auth:
+    jwt:
+      secret: ${JWT_SECRET:dev-only-change-this-jwt-secret-before-deployment-32bytes-min}
+      expiration: ${JWT_EXPIRATION:PT1H}
+    password-reset:
+      expiration: ${PASSWORD_RESET_EXPIRATION:PT30M}
+      url: ${PASSWORD_RESET_URL:http://localhost:5173/reset-password}
+      from: ${MAIL_FROM:no-reply@rural-learning.local}
+  adaptive-score:
+    thresholds:
+      low-max: ${ADAPTIVE_SCORE_LOW_MAX:49}
+      medium-max: ${ADAPTIVE_SCORE_MEDIUM_MAX:69}
+      high-max: ${ADAPTIVE_SCORE_HIGH_MAX:89}
+  ai:
+    endpoint: ${AI_ENDPOINT:}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:}
+    connect-timeout: ${AI_CONNECT_TIMEOUT:PT3S}
+    read-timeout: ${AI_READ_TIMEOUT:PT12S}

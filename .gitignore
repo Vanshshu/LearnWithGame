@@ -1,0 +1,23 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Java Spring Boot
+target/
+*.class
+*.log
+
+# Frontend
+node_modules/
+.next/
+out/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Database backup
+*backup.sql
+*.sql.bak
