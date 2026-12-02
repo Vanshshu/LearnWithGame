@@ -4,9 +4,9 @@ spring:
     name: gamified-learning-platform
 
   datasource:
-    url: jdbc:mysql://localhost:3306/gamified_learning?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: root
-    password: Vansh@25
+    url: ${DB_URL:jdbc:mysql://localhost:3306/gamified_learning}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -39,7 +39,8 @@ spring:
             enable: ${MAIL_SMTP_STARTTLS:false}
 
 server:
-  port: 8081
+  port: ${PORT:8081}
+  address: 0.0.0.0
 
 app:
   cors:

@@ -1,0 +1,8 @@
+.git
+.github
+.vscode
+frontend/
+target/
+**/.env
+**/.env.*
+**/*backup.sql
